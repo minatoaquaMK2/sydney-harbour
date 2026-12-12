@@ -90,10 +90,10 @@ body.eco .tools,body.eco .strip{backdrop-filter:none;-webkit-backdrop-filter:non
 <div id="ui">
 <header><div class="eyebrow"><i></i>SYDNEY &nbsp; / &nbsp; AUSTRALIA</div><h1>Sydney Harbour</h1><div class="small">悉尼港 · 达令港<b></b><em>33°52′ S &nbsp;151°12′ E</em></div></header>
 <div class="tools">
-<label class="qualityBox"><b>画质</b><span id="qLabel">自动</span><select id="quality" aria-label="画质">
+<label class="qualityBox"><b>画质</b><span id="qLabel">标准</span><select id="quality" aria-label="画质">
 <option value="auto">自动调节</option>
 <option value="lite">流畅 · 720p</option>
-<option value="standard">标准 · 1080p</option>
+<option value="standard" selected>标准 · 1080p</option>
 <option value="high">高清 · 1440p</option>
 </select></label>
 <button class="icon" id="home" title="回到全景 · R" aria-label="回到全景"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/><circle cx="12" cy="12" r="3.3"/></svg></button>
@@ -1186,7 +1186,7 @@ const QUALITY={
 const device=window.navigator||{};
 const constrained=(device.deviceMemory>0&&device.deviceMemory<=2)||
  (device.maxTouchPoints>0&&device.hardwareConcurrency>0&&device.hardwareConcurrency<=4);
-let mode='auto',tier='',lite=false,W,H,PW,PH,gb,staticMap,liveMap,reflection,rays,hdr,bloomA,bloomB,pixel,tiltFrame,pickF;
+let mode='standard',tier='',lite=false,W,H,PW,PH,gb,staticMap,liveMap,reflection,rays,hdr,bloomA,bloomB,pixel,tiltFrame,pickF;
 let lastShadow=-1e6,lastMirror=-1e6,mirrorKey='',shadowFrames=0,mirrorFrames=0;
 let updateAt=0,fps=0,windowFrames=0,windowRaf=0,windowMs=0,slowWindows=0,headroom=0,autoDrops=0;
 function invalidateCache(){lastShadow=lastMirror=-1e6;mirrorKey=''}
@@ -2182,7 +2182,7 @@ function setView(o={}){
 }
 function seekTour(t){initState();fly=null;tourTime=0;guideAt(0);setStopped(true);stepSeconds(clamp(t,0,46));if(t>=46){guideAt(46);tourTime=-1;tip=''}render();return state()}
 window.__harbour=Object.freeze({setView,state,quality,render,project,pick,seekTour,advance(seconds){stepSeconds(seconds);render();return state()},fire(){fireworks();render()},trigger(p){trigger(p);render()},positions:{bridge:[-.45,2.24,-1.699],tower:[-.45,3.61,-1.485],bay:[.5,0,2.624],opera:[9.3,2.5,-17.4],arch:[-3.05,3.2,-23.5]},programs,framebuffers});
-chooseQuality('auto');initState();size();render();$('loading').hidden=true;requestAnimationFrame(loop);
+chooseQuality(mode);initState();size();render();$('loading').hidden=true;requestAnimationFrame(loop);
 }catch(e){fail(e.stack||e)}
 })();
 </script>
